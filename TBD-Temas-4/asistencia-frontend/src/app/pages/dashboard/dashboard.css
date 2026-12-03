@@ -1,0 +1,283 @@
+
+/* CONTENIDO PRINCIPAL */
+:host {
+  display: block;
+  min-width: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #263449;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 25px;
+  color: #1c2d45;
+  margin-bottom: 6px;
+}
+
+.topbar p,
+.section-heading p {
+  color: #8290a4;
+  font-size: 13px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dce9ff;
+  color: #2864bd;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.user-profile strong,
+.user-profile small {
+  display: block;
+}
+
+.user-profile strong {
+  font-size: 13px;
+}
+
+.user-profile small {
+  color: #8290a4;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* BIENVENIDA */
+.welcome {
+  background: linear-gradient(115deg, #2459a8, #397fdb);
+  color: white;
+  padding: 30px 34px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 22px #2459a81c;
+}
+
+.welcome-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  margin: 10px 0;
+}
+
+.welcome p {
+  font-size: 13px;
+  max-width: 550px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ENCABEZADOS */
+.welcome-icon {
+  font-size: 58px;
+  opacity: 0.85;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  color: #263449;
+  margin-bottom: 6px;
+}
+
+/* TARJETAS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: white;
+  padding: 21px;
+  border-radius: 12px;
+  border: 1px solid #e8edf4;
+  box-shadow: 0 3px 12px #1a31500a;
+}
+
+.stat-icon,
+.module-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.teachers {
+  background: #e4efff;
+  color: #3478d8;
+}
+
+.subjects {
+  background: #e6f7f0;
+  color: #239a70;
+}
+
+.schedules {
+  background: #fff1dc;
+  color: #d58a25;
+}
+
+.attendance {
+  background: #f0e9ff;
+  color: #8757cf;
+}
+
+.stat-card p {
+  font-size: 12px;
+  color: #8290a4;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  margin: 9px 0;
+  color: #263449;
+}
+
+.stat-card span {
+  font-size: 11px;
+  color: #9aa6b6;
+}
+
+/* TABLA */
+.table-container {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 15px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+th {
+  color: #65748b;
+  background: #f4f7fb;
+}
+
+td {
+  color: #43536a;
+}
+
+/* MÓDULOS */
+.modules-section {
+  margin-top: 25px;
+}
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.module-card {
+  background: white;
+  padding: 23px;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #1a315012;
+}
+
+.module-card h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+  color: #263449;
+}
+
+.module-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #75849a;
+  margin-bottom: 13px;
+}
+
+.module-card > span {
+  font-size: 11px;
+  color: #3478d8;
+  font-weight: 600;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+  text-align: center;
+  color: #9aa6b6;
+  font-size: 11px;
+  margin-top: 35px;
+  padding: 18px 0;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .stats-grid,
+  .modules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    padding: 23px;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+}

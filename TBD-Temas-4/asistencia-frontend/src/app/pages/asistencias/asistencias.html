@@ -1,0 +1,151 @@
+
+<div class="asistencias-container">
+
+  <div class="encabezado">
+    <div>
+      <h2>Control de asistencias</h2>
+      <p>Consulta y administra las asistencias de los docentes</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-agregar"
+      (click)="abrirFormulario()">
+      + Registrar asistencia
+    </button>
+  </div>
+
+  <div class="resumen">
+    <div class="icono">✓</div>
+    <div>
+      <span>Asistencias registradas</span>
+      <h3>{{ asistencias.length }}</h3>
+    </div>
+  </div>
+
+  <div class="tabla-container">
+    <h3>Historial de asistencias</h3>
+
+    @if (cargando) {
+      <p class="mensaje">Cargando asistencias...</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Docente</th>
+            <th>Fecha</th>
+            <th>Hora detectada</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (asistencia of asistencias; track asistencia.id_asistencia) {
+            <tr>
+              <td>{{ asistencia.id_asistencia }}</td>
+
+              <td>
+                {{ obtenerNombreDocente(asistencia.idDocente) }}
+              </td>
+
+              <td>{{ asistencia.fecha }}</td>
+
+              <td>{{ asistencia.hora_detectada }}</td>
+
+              <td>
+                <span
+                  class="estado"
+                  [ngClass]="asistencia.estado.toLowerCase().replace(' ', '-')">
+                  {{ asistencia.estado }}
+                </span>
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="btn-eliminar"
+                  (click)="eliminarAsistencia(asistencia)">
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="sin-registros">
+                No hay asistencias registradas.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  @if (mostrarFormulario) {
+    <div class="modal-fondo">
+      <div class="modal">
+
+        <div class="modal-encabezado">
+          <div>
+            <h2>Registrar asistencia</h2>
+            <p>Selecciona al docente para registrar su asistencia</p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-cerrar"
+            (click)="cerrarFormulario()">
+            ×
+          </button>
+        </div>
+
+        <form (ngSubmit)="guardarAsistencia()">
+
+          <label for="docente">Seleccionar docente</label>
+
+          <select
+            id="docente"
+            name="docente"
+            [(ngModel)]="idDocente"
+            required>
+
+            <option [ngValue]="0" disabled>
+              Selecciona un docente
+            </option>
+
+            @for (docente of docentes; track docente.id_docente) {
+              <option [ngValue]="docente.id_docente">
+                {{ docente.nombre }}
+              </option>
+            }
+          </select>
+
+          <p class="ayuda">
+            La fecha, hora y estado se determinarán automáticamente
+            al registrar la asistencia.
+          </p>
+
+          <div class="acciones-formulario">
+            <button
+              type="button"
+              class="btn-cancelar"
+              (click)="cerrarFormulario()">
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="btn-guardar"
+              [disabled]="guardando">
+              {{ guardando ? 'Registrando...' : 'Registrar asistencia' }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  }
+
+</div>

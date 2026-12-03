@@ -1,0 +1,272 @@
+
+.materias-container {
+  width: 100%;
+  padding: 10px;
+  color: #263449;
+  box-sizing: border-box;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.encabezado h2 {
+  font-size: 26px;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #8994a5;
+  font-size: 14px;
+}
+
+.btn-agregar {
+  background: #3978e8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-agregar:hover {
+  background: #2864cb;
+}
+
+.resumen {
+  background: white;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 260px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+}
+
+.icono {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #eaf1ff;
+  color: #3978e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.resumen span {
+  color: #8994a5;
+  font-size: 13px;
+}
+
+.resumen h3 {
+  font-size: 25px;
+  margin: 5px 0 0;
+}
+
+.tabla-container {
+  background: white;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(30, 50, 80, 0.04);
+  overflow-x: auto;
+}
+
+.tabla-container h3 {
+  margin: 0 0 20px;
+  font-size: 17px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #f7f9fc;
+}
+
+th {
+  color: #78869a;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 15px;
+}
+
+td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background: #fafbfd;
+}
+
+.btn-editar,
+.btn-eliminar {
+  border: none;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 7px;
+}
+
+.btn-editar {
+  background: #eaf1ff;
+  color: #3978e8;
+}
+
+.btn-editar:hover {
+  background: #dce8ff;
+}
+
+.btn-eliminar {
+  background: #fff0f0;
+  color: #df5252;
+}
+
+.btn-eliminar:hover {
+  background: #ffe0e0;
+}
+
+/* MODAL */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 45, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.modal-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.modal-encabezado h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  color: #263449;
+}
+
+.modal-encabezado p {
+  margin: 0;
+  color: #8994a5;
+  font-size: 13px;
+}
+
+.btn-cerrar {
+  background: transparent;
+  border: none;
+  font-size: 27px;
+  color: #8994a5;
+  cursor: pointer;
+}
+
+.modal label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.modal input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  padding: 13px;
+  outline: none;
+  font-size: 14px;
+}
+
+.modal input:focus {
+  border-color: #3978e8;
+  box-shadow: 0 0 0 3px rgba(57, 120, 232, 0.1);
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.btn-cancelar,
+.btn-guardar {
+  padding: 11px 17px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-cancelar {
+  background: #f0f2f6;
+  color: #596579;
+}
+
+.btn-guardar {
+  background: #3978e8;
+  color: white;
+}
+
+.btn-guardar:hover {
+  background: #2864cb;
+}
+
+.btn-guardar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .resumen {
+    width: auto;
+  }
+
+  .tabla-container {
+    padding: 12px;
+  }
+
+  .modal {
+    padding: 20px;
+  }
+}

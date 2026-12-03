@@ -1,0 +1,154 @@
+
+<div class="horarios-container">
+
+  <div class="encabezado">
+    <div>
+      <h2>Gestión de horarios</h2>
+      <p>Administra los horarios asignados a docentes y materias</p>
+    </div>
+
+    <button class="btn-agregar" type="button" (click)="abrirFormulario()">
+      + Nuevo horario
+    </button>
+  </div>
+
+  <div class="resumen">
+    <div class="icono">◷</div>
+    <div>
+      <span>Horarios registrados</span>
+      <h3>{{ horarios.length }}</h3>
+    </div>
+  </div>
+
+  <div class="tabla-container">
+    <h3>Lista de horarios</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Docente</th>
+          <th>Materia</th>
+          <th>Día</th>
+          <th>Hora de entrada</th>
+          <th>Hora de salida</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (horario of horarios; track horario.id_horario) {
+          <tr>
+            <td>{{ horario.id_horario }}</td>
+            <td>{{ obtenerNombreDocente(horario.id_docente) }}</td>
+            <td>{{ obtenerNombreMateria(horario.id_materia) }}</td>
+            <td>{{ horario.dia }}</td>
+
+            <td>{{ formatearHora(horario.hora_entrada) }}</td>
+            <td>{{ formatearHora(horario.hora_salida) }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="btn-editar"
+                (click)="editarHorario(horario)">
+                Editar
+              </button>
+
+              <button
+                type="button"
+                class="btn-eliminar"
+                (click)="eliminarHorario(horario)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7">No hay horarios registrados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (mostrarFormulario) {
+    <div class="modal">
+      <div class="modal-contenido">
+
+        <h2>{{ editando ? 'Editar horario' : 'Registrar horario' }}</h2>
+        <p>Completa los datos del horario</p>
+
+        <form (ngSubmit)="guardarHorario()">
+
+          <label>Docente</label>
+          <select name="idDocente" [(ngModel)]="idDocente" required>
+            <option [ngValue]="0" disabled>Selecciona un docente</option>
+
+            @for (docente of docentes; track docente.id_docente) {
+              <option [ngValue]="docente.id_docente">
+                {{ docente.nombre }}
+              </option>
+            }
+          </select>
+
+          <label>Materia</label>
+          <select name="idMateria" [(ngModel)]="idMateria" required>
+            <option [ngValue]="0" disabled>Selecciona una materia</option>
+
+            @for (materia of materias; track materia.id_materia) {
+              <option [ngValue]="materia.id_materia">
+                {{ materia.nombre }}
+              </option>
+            }
+          </select>
+
+          <label>Día</label>
+          <select name="dia" [(ngModel)]="dia" required>
+            <option value="" disabled>Selecciona un día</option>
+            <option value="Lunes">Lunes</option>
+            <option value="Martes">Martes</option>
+            <option value="Miércoles">Miércoles</option>
+            <option value="Jueves">Jueves</option>
+            <option value="Viernes">Viernes</option>
+            <option value="Sábado">Sábado</option>
+          </select>
+
+          <label>Hora de entrada</label>
+          <input
+            type="time"
+            name="horaEntrada"
+            [(ngModel)]="horaEntrada"
+            required
+          >
+
+          <label>Hora de salida</label>
+          <input
+            type="time"
+            name="horaSalida"
+            [(ngModel)]="horaSalida"
+            required
+          >
+
+          <div class="modal-acciones">
+            <button
+              type="button"
+              class="btn-cancelar"
+              (click)="cerrarFormulario()">
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="btn-agregar"
+              [disabled]="guardando">
+              {{ guardando ? 'Guardando...' : (editando ? 'Actualizar' : 'Registrar') }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  }
+
+</div>

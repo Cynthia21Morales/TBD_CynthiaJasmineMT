@@ -1,0 +1,145 @@
+
+<header class="topbar">
+  <div>
+    <h1>Panel principal</h1>
+    <p>Bienvenido al sistema de gestión de asistencia</p>
+  </div>
+
+  <div class="user-profile">
+    <div class="user-avatar">AD</div>
+    <div>
+      <strong>Administrador</strong>
+      <small>Panel de control</small>
+    </div>
+  </div>
+</header>
+
+<section class="welcome">
+  <div>
+    <span class="welcome-label">SISTEMA DE ASISTENCIA</span>
+    <h2>Control académico</h2>
+    <p>
+      Administra docentes, materias, horarios y registros
+      de asistencia desde un solo lugar.
+    </p>
+  </div>
+
+  <div class="welcome-icon">📋</div>
+</section>
+
+<section class="section-heading">
+  <div>
+    <h2>Resumen general</h2>
+    <p>Indicadores de los módulos del sistema</p>
+  </div>
+</section>
+
+<section class="stats-grid">
+
+  <article class="stat-card">
+    <div class="stat-icon teachers">♙</div>
+    <p>Docentes registrados</p>
+    <h3>{{ docentes.length }}</h3>
+    <span>Personal docente</span>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon subjects">▤</div>
+    <p>Materias registradas</p>
+    <h3>{{ materias.length }}</h3>
+    <span>Oferta académica</span>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon schedules">◷</div>
+    <p>Horarios registrados</p>
+    <h3>{{ horarios.length }}</h3>
+    <span>Programación académica</span>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-icon attendance">✓</div>
+    <p>Asistencias registradas</p>
+    <h3>{{ asistencias.length }}</h3>
+    <span>Control de asistencia</span>
+  </article>
+
+</section>
+
+<section class="modules-section">
+  <div class="section-heading">
+    <div>
+      <h2>Personal docente</h2>
+      <p>Docentes registrados en el sistema</p>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre del docente</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (docente of docentes; track docente.id_docente) {
+          <tr>
+            <td>{{ docente.id_docente }}</td>
+            <td>{{ docente.nombre }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="2">No hay docentes registrados.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="modules-section">
+  <div class="section-heading">
+    <div>
+      <h2>Módulos del sistema</h2>
+      <p>Selecciona un módulo para administrar su información</p>
+    </div>
+  </div>
+
+  <div class="modules-grid">
+
+    <article class="module-card">
+      <div class="module-icon teachers">♙</div>
+      <h3>Docentes</h3>
+      <p>Registra, consulta, actualiza y elimina docentes.</p>
+      <span>Administración de personal</span>
+    </article>
+
+    <article class="module-card">
+      <div class="module-icon subjects">▤</div>
+      <h3>Materias</h3>
+      <p>Gestiona las materias disponibles en el sistema.</p>
+      <span>Catálogo académico</span>
+    </article>
+
+    <article class="module-card">
+      <div class="module-icon schedules">◷</div>
+      <h3>Horarios</h3>
+      <p>Asigna docentes, materias, días y horas.</p>
+      <span>Organización de horarios</span>
+    </article>
+
+    <article class="module-card">
+      <div class="module-icon attendance">✓</div>
+      <h3>Asistencias</h3>
+      <p>Consulta y administra los registros de asistencia.</p>
+      <span>Seguimiento académico</span>
+    </article>
+
+  </div>
+</section>
+
+<footer class="footer">
+  Sistema de Gestión de Asistencia · 2026
+</footer>

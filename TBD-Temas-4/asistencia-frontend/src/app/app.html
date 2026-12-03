@@ -1,0 +1,67 @@
+
+<div class="app-container">
+
+  <!-- MENÚ LATERAL -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <div>
+        <h2>AsisControl</h2>
+        <span>Gestión académica</span>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <p class="menu-title">MENÚ PRINCIPAL</p>
+
+      <a routerLink="/dashboard"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         class="menu-item">
+        <span>▦</span>
+        Panel principal
+      </a>
+
+      <a routerLink="/docentes"
+         routerLinkActive="active"
+         class="menu-item">
+        <span>♙</span>
+        Docentes
+      </a>
+
+      <a
+    
+  routerLink="/materias"
+  routerLinkActive="active"
+  class="menu-item">
+  <span>▤</span>
+  Materias
+</a>
+
+      <a routerLink="/horarios" routerLinkActive="active" class="menu-item">
+        <span>◷</span>
+  Horarios
+</a>
+<a
+  routerLink="/asistencias"
+  routerLinkActive="active"
+  class="menu-item">                                                                                                                              <span>✓</span>
+  Asistencias
+</a>
+    </div>
+
+    <div class="sidebar-footer">
+      <span class="status-dot"></span>
+      Sistema conectado
+      <small>Spring Boot · PostgreSQL</small>
+    </div>
+
+  </aside>
+
+  <!-- CONTENIDO DE LAS PANTALLAS -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

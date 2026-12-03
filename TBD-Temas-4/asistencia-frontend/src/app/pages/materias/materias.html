@@ -1,0 +1,145 @@
+
+<div class="materias-container">
+
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+    <div>
+      <h2>Gestión de materias</h2>
+      <p>Administra las materias disponibles en el sistema</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-agregar"
+      (click)="abrirFormulario()">
+      + Nueva materia
+    </button>
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="resumen">
+    <div class="icono">▤</div>
+    <div>
+      <span>Materias registradas</span>
+      <h3>{{ materias.length }}</h3>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tabla-container">
+    <h3>Lista de materias</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre de la materia</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (materia of materias; track materia.id_materia) {
+          <tr>
+            <td>{{ materia.id_materia }}</td>
+            <td>{{ materia.nombre }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="btn-editar"
+                (click)="editarMateria(materia)">
+                Editar
+              </button>
+
+              <button
+                type="button"
+                class="btn-eliminar"
+                (click)="eliminarMateria(materia)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">
+              No hay materias registradas.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MODAL -->
+  @if (mostrarFormulario) {
+    <div class="modal-fondo">
+
+      <div class="modal">
+
+        <div class="modal-encabezado">
+          <div>
+            <h2>
+              {{ modoEdicion ? 'Editar materia' : 'Registrar materia' }}
+            </h2>
+
+            <p>
+              {{ modoEdicion
+                ? 'Modifica la información de la materia seleccionada'
+                : 'Ingresa el nombre de la nueva materia' }}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-cerrar"
+            (click)="cerrarFormulario()">
+            ×
+          </button>
+        </div>
+
+        <form (ngSubmit)="guardarMateria()">
+
+          <label for="nombre">
+            Nombre de la materia
+          </label>
+
+          <input
+            id="nombre"
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            placeholder="Ej. Matemáticas"
+            required>
+
+          <div class="acciones-formulario">
+
+            <button
+              type="button"
+              class="btn-cancelar"
+              (click)="cerrarFormulario()">
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="btn-guardar"
+              [disabled]="guardando">
+
+              {{ guardando
+                ? 'Guardando...'
+                : (modoEdicion
+                  ? 'Actualizar materia'
+                  : 'Guardar materia') }}
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  }
+
+</div>

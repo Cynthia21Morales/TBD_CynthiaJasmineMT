@@ -1,0 +1,145 @@
+
+<div class="docentes-container">
+
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+    <div>
+      <h2>Personal docente</h2>
+      <p>Administra la información de los docentes registrados</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn-agregar"
+      (click)="abrirFormulario()">
+      + Nuevo docente
+    </button>
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="resumen">
+    <div class="icono">♙</div>
+    <div>
+      <span>Docentes registrados</span>
+      <h3>{{ docentes.length }}</h3>
+    </div>
+  </div>
+
+  <!-- TABLA DE DOCENTES -->
+  <div class="tabla-container">
+    <h3>Lista de docentes</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre del docente</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (docente of docentes; track docente.id_docente) {
+          <tr>
+            <td>{{ docente.id_docente }}</td>
+            <td>{{ docente.nombre }}</td>
+
+            <td>
+              <button
+                type="button"
+                class="btn-editar"
+                (click)="editarDocente(docente)">
+                Editar
+              </button>
+
+              <button
+                type="button"
+                class="btn-eliminar"
+                (click)="eliminarDocente(docente)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3">
+              No hay docentes registrados.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MODAL DE REGISTRO Y EDICIÓN -->
+  @if (mostrarFormulario) {
+    <div class="modal-fondo">
+
+      <div class="modal">
+
+        <div class="modal-encabezado">
+          <div>
+            <h2>
+              {{ modoEdicion ? 'Editar docente' : 'Registrar docente' }}
+            </h2>
+
+            <p>
+              {{ modoEdicion
+                ? 'Modifica la información del docente seleccionado'
+                : 'Ingresa la información del nuevo docente' }}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="btn-cerrar"
+            (click)="cerrarFormulario()">
+            ×
+          </button>
+        </div>
+
+        <form (ngSubmit)="guardarDocente()">
+
+          <label for="nombre">
+            Nombre completo
+          </label>
+
+          <input
+            id="nombre"
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            placeholder="Ej. Juan Pérez Hernández"
+            required>
+
+          <div class="acciones-formulario">
+
+            <button
+              type="button"
+              class="btn-cancelar"
+              (click)="cerrarFormulario()">
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="btn-guardar"
+              [disabled]="guardando">
+
+              {{ guardando
+                ? 'Guardando...'
+                : (modoEdicion
+                  ? 'Actualizar docente'
+                  : 'Guardar docente') }}
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  }
+
+</div>
