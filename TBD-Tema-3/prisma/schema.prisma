@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Persona {
+  id        Int    @id @default(autoincrement())
+  nombre    String
+  apellidos String
+  telefono  String
+  correo    String @unique
+  direccion String
+
+  @@map("personas")
+}
