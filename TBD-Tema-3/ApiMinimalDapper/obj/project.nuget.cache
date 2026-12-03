@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "SjwMh+JNSrM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Jasmi_7st5y5d\\OneDrive\\Documentos\\TBD_CynthiaJasmineMT\\TBD-Tema-3\\ApiMinimalDapper\\ApiMinimalDapper.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Jasmi_7st5y5d\\.nuget\\packages\\dapper\\2.1.100\\dapper.2.1.100.nupkg.sha512",
+    "C:\\Users\\Jasmi_7st5y5d\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\11.0.0\\microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\Jasmi_7st5y5d\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\11.0.0\\microsoft.extensions.logging.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\Jasmi_7st5y5d\\.nuget\\packages\\npgsql\\11.0.0\\npgsql.11.0.0.nupkg.sha512",
+    "C:\\Users\\Jasmi_7st5y5d\\.nuget\\packages\\system.diagnostics.diagnosticsource\\11.0.0\\system.diagnostics.diagnosticsource.11.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
