@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f2f5f9;
+    color: #1c2b40;
+    font-family: 'DM Sans', Arial;
+}
+
+.page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+header {
+    background: linear-gradient(120deg, #172e4b, #28677b);
+    color: white;
+    padding: 32px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+header small,
+.intro small {
+    letter-spacing: 1.5px;
+    color: #8de0d7;
+    font-weight: 700;
+}
+
+h1 {
+    font: 800 38px Manrope;
+    margin: 8px 0;
+}
+
+header p {
+    margin: 0;
+    color: #d8e7ee;
+}
+
+.status {
+    background: #ffffff20;
+    border: 1px solid #ffffff35;
+    border-radius: 30px;
+    padding: 12px;
+    white-space: nowrap;
+    color: #b9f2d5;
+}
+
+nav {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-weight: 700;
+}
+
+nav button,
+.light {
+    background: white;
+    border: 1px solid #dbe3ed;
+    color: #40536a;
+}
+
+nav button.active,
+.primary {
+    background: #205d78;
+    color: white;
+}
+
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+    gap: 15px;
+}
+
+.intro small {
+    color: #278b91;
+}
+
+.intro h2 {
+    font: 700 26px Manrope;
+    margin: 5px 0;
+}
+
+.intro p,
+.panel p {
+    color: #718096;
+    margin: 4px 0;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e3e9f1;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 16px 0;
+    box-shadow: 0 5px 18px #1b36500a;
+}
+
+.panel h3 {
+    font: 700 17px Manrope;
+    margin: 0 0 6px;
+}
+
+.panel form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.panel label {
+    display: grid;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #536176;
+}
+
+.panel input {
+    padding: 11px;
+    border: 1px solid #dbe3ed;
+    border-radius: 8px;
+    font: 14px 'DM Sans';
+    min-width: 0;
+}
+
+.buttons {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 9px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.heading b {
+    background: #eaf4f5;
+    color: #27717a;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.tablebox {
+    overflow: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+th {
+    background: #f6f8fb;
+    color: #65748a;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+td:first-child {
+    font-weight: 700;
+    color: #28677b;
+}
+
+.edit {
+    background: #e8f1f8;
+    color: #285b79;
+    margin-right: 5px;
+}
+
+.del {
+    background: #fff0ee;
+    color: #b34d45;
+}
+
+.msg {
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.ok {
+    background: #e8f7ef;
+    color: #21754a;
+}
+
+.err {
+    background: #fff0ee;
+    color: #a43e36;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+}
+
+.light {
+    padding: 10px 15px;
+}
+
+footer {
+    text-align: center;
+    color: #8b97a8;
+    font-size: 12px;
+    padding: 20px;
+}
+
+/* Diseño adaptable a diferentes pantallas */
+
+@media (max-width: 700px) {
+    .page {
+        padding: 14px;
+    }
+
+    header {
+        display: block;
+        padding: 24px;
+    }
+
+    .status {
+        display: inline-block;
+        margin-top: 18px;
+    }
+
+    .panel form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 450px) {
+    .panel form {
+        grid-template-columns: 1fr;
+    }
+}
