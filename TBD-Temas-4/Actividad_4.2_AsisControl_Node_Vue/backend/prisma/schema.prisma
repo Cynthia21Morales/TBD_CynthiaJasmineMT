@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Docente {
+  id          Int          @id @default(autoincrement())
+  nombre      String
+  correo      String?      @unique
+  creadoEn    DateTime     @default(now())
+  horarios    Horario[]
+  asistencias Asistencia[]
+}
+
+model Materia {
+  id       Int       @id @default(autoincrement())
+  nombre   String
+  clave    String    @unique
+  horarios Horario[]
+}
+
+model Horario {
+  id          Int      @id @default(autoincrement())
+  docenteId   Int
+  materiaId   Int
+  dia         String
+  horaEntrada String
+  horaSalida  String
+  docente     Docente  @relation(fields: [docenteId], references: [id], onDelete: Restrict)
+  materia     Materia  @relation(fields: [materiaId], references: [id], onDelete: Restrict)
+}
+
+model Asistencia {
+  id           Int      @id @default(autoincrement())
+  docenteId    Int
+  fecha        DateTime @default(now())
+  horaDetectada DateTime @default(now())
+  estado       String   @default("PRESENTE")
+  docente      Docente  @relation(fields: [docenteId], references: [id], onDelete: Restrict)
+}
