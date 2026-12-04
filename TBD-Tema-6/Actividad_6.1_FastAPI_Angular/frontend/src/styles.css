@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f5fa;
+  color: #263047;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+.contenedor {
+  max-width: 1120px;
+  margin: 38px auto;
+  padding: 0 20px;
+}
+
+.encabezado, .barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.etiqueta {
+  color: #5968b4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+h1 {
+  margin: 10px 0;
+  font-size: 38px;
+}
+
+.encabezado p {
+  color: #778096;
+}
+
+.estado-api {
+  padding: 10px 16px;
+  border-radius: 22px;
+  background: #dff5e9;
+  color: #256b50;
+  font-weight: 700;
+}
+
+.panel {
+  margin: 22px 0;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e4e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px #26345a0a;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  color: #596176;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce1eb;
+  border-radius: 8px;
+  outline-color: #6877c5;
+}
+
+.acciones-form {
+  margin-top: 18px;
+}
+
+button {
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.primario {
+  background: #5968b4;
+  color: white;
+}
+
+.secundario {
+  background: #edf0fa;
+  color: #46527f;
+}
+
+.peligro {
+  background: #fff0f0;
+  color: #b63d49;
+}
+
+.acciones-form button {
+  margin-right: 8px;
+}
+
+.barra {
+  margin-bottom: 15px;
+}
+
+.barra h2 {
+  margin: 0;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf0f5;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background: #f5f6fb;
+  color: #69738a;
+}
+
+.pequeno {
+  padding: 9px 12px;
+  margin-right: 6px;
+}
+
+.mensaje {
+  color: #24734f;
+}
+
+.error {
+  color: #b52d3b;
+}
+
+.vacio {
+  padding: 24px;
+  text-align: center;
+  color: #7b8496;
+}
+
+footer {
+  padding: 18px;
+  color: #9299a8;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
